@@ -61,6 +61,63 @@
   const errorText='访问码不正确，或文章暂时无法打开。';
   const puzzleUI=window.KamomePuzzle?.attach(dialog,input,status,()=>window.KamomePuzzle.loadPrivate(location.pathname,base));
 
+  const isBlogHome = location.origin === 'https://ushg8877.github.io'
+    && (location.pathname === base.pathname || location.pathname === base.pathname + 'index.html')
+    && !!main.querySelector('.home-layout');
+  const isContestInvite = value => isBlogHome && /^CFP-[A-Za-z0-9_-]{43}$/.test(value);
+  const contestOrigin = 'https://kamome-call-for-problems.snowytulip34.chatgpt.site';
+
+  function setupContestEntry() {
+    const panel = document.createElement('div');
+    panel.className = 'sealed-verifying';
+    panel.hidden = true;
+    const message = document.createElement('span');
+    message.setAttribute('role','status');
+    const retry = document.createElement('button');
+    retry.className = 'puzzle-verify';
+    retry.type = 'button';
+    retry.textContent = '进入比赛';
+    panel.append(message,retry);
+    dialog.append(panel);
+    let contestWindow = null, sent = false;
+
+    function clear() {
+      contestWindow = null;
+      sent = false;
+      panel.hidden = true;
+    }
+
+    function open() {
+      if (!dialog.open || !isContestInvite(input.value)) return;
+      clearTimeout(autoSubmit);
+      sent = false;
+      contestWindow = window.open(contestOrigin + '/#blog-entry','_blank');
+      message.textContent = contestWindow
+        ? '已在新标签页打开征题站。若首次登录后没有进入比赛，请回来再点一次。'
+        : '浏览器拦截了新标签页。请点击下方按钮进入比赛。';
+      panel.hidden = false;
+    }
+
+    window.addEventListener('message',event=>{
+      if (!contestWindow || event.origin !== contestOrigin || event.source !== contestWindow
+          || !dialog.open || !isContestInvite(input.value)) return;
+      if (event.data?.type === 'cfp-ready' && !sent) {
+        sent = true;
+        contestWindow.postMessage({type:'cfp-enter',key:input.value},contestOrigin);
+      } else if (event.data?.type === 'cfp-ack' && sent) {
+        input.value = '';
+        clear();
+        dialog.close();
+      }
+    });
+    retry.addEventListener('click',open);
+    input.addEventListener('input',clear);
+    dialog.addEventListener('close',clear);
+    window.addEventListener('pagehide',clear);
+    return open;
+  }
+  const enterContest = isBlogHome ? setupContestEntry() : null;
+
   function statusText(text,error=false) {
     status.textContent=text;input.setAttribute('aria-invalid',String(error));
   }
@@ -88,9 +145,18 @@
   dialog.addEventListener('click',event=>{if(event.target===dialog)lock();});
   dialog.addEventListener('cancel',event=>{event.preventDefault();lock();});
   dialog.addEventListener('close',()=>{input.value='';clearTimeout(autoSubmit);puzzleUI?.cancel();});
+  function openVerifyLink() {
+    if (isBlogHome && location.hash === '#verify' && !dialog.open) opener.click();
+  }
+  window.addEventListener('hashchange', openVerifyLink);
+  openVerifyLink();
+
   input.addEventListener('input',()=>{
     clearTimeout(autoSubmit);statusText('');
-    if(input.dataset.puzzle!=='true'&&/^[A-Fa-f0-9]{32}$/.test(input.value.replace(/[\s-]/g,'')))autoSubmit=setTimeout(()=>{if(!busy&&dialog.open)form.requestSubmit();},180);
+    const articleCode = input.dataset.puzzle !== 'true' && /^[A-Fa-f0-9]{32}$/.test(input.value.replace(/[\s-]/g,''));
+    if (articleCode || isContestInvite(input.value)) {
+      autoSubmit = setTimeout(()=>{if (!busy && dialog.open) form.requestSubmit();},180);
+    }
   });
 
   function fragment(html) {
@@ -258,6 +324,10 @@ function setupSecrets(root) {
   }
   form.addEventListener('submit',async event=>{
     event.preventDefault();clearTimeout(autoSubmit);if(busy)return;
+    if (isContestInvite(input.value)) {
+      enterContest();
+      return;
+    }
     const token=++generation,path=location.pathname;busy=true;input.disabled=true;verifying.hidden=false;
     statusText('正在验证并解密…');let code=input.value;input.value='';
     const abort=new AbortController();controller=abort;let timer=null,puzzle=null;
