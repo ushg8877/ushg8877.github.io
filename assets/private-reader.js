@@ -93,7 +93,7 @@
       sent = false;
       contestWindow = window.open(contestOrigin + '/#blog-entry','_blank');
       message.textContent = contestWindow
-        ? '已在新标签页打开征题站。若首次登录后没有进入比赛，请回来再点一次。'
+        ? '已在新标签页打开征题站。若未显示，请点击下方的「进入比赛」。'
         : '浏览器拦截了新标签页。请点击下方按钮进入比赛。';
       panel.hidden = false;
     }
