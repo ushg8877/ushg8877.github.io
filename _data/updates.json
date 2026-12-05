@@ -729,6 +729,15 @@
       "summary": "正文",
       "source": "_posts/2026-10-19-note.md",
       "url": "/posts/note/"
+    },
+    {
+      "id": "7f9087a0b757e7e24ed0d85986c4b839",
+      "at": "2026-12-05T12:02:06+08:00",
+      "kind": "publish",
+      "title": "Two weeks, one home and one sicked",
+      "summary": "",
+      "source": "_posts/2026-12-04-2-week.md",
+      "url": "/posts/2-week/"
     }
   ]
 }
