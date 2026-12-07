@@ -756,6 +756,15 @@
       "summary": "正文",
       "source": "_posts/2026-10-19-note.md",
       "url": "/posts/note/"
+    },
+    {
+      "id": "3ca261ef40d601aaee2246ef23455f2b",
+      "at": "2026-12-07T14:18:20+08:00",
+      "kind": "publish",
+      "title": "追加篇：雪",
+      "summary": "",
+      "source": "_posts/2026-12-07-yuki.md",
+      "url": "/posts/yuki/"
     }
   ]
 }
