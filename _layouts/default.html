@@ -13,7 +13,7 @@
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=20261015-branches-1" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/catalog.css' | relative_url }}?v=20261109-catalog-1">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=20261111-captions-1">
-  <link rel="stylesheet" href="{{ '/assets/layout.css' | relative_url }}?v=20261109-sidebar-1">
+  {% if page.url == '/' %}<link rel="preload" as="image" href="{{ '/assets/kamome-coast.jpg' | relative_url }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/article-engagement.css' | relative_url }}?v=20261018-1">
   <link rel="stylesheet" href="{{ '/assets/sealed-content.css' | relative_url }}?v=20261109-secret-images-1">
   <link rel="stylesheet" href="{{ '/assets/bird-flight.css' | relative_url }}?v=20261109-lily-sketch-bird-1">
@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="{{ '/assets/article-images.css' | relative_url }}?v=20261111-width-4">
   <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
   {% unless page.access_id %}<link rel="stylesheet" href="{{ "/assets/private-reader.css" | relative_url }}?v=20261109-secret-images-1">{% endunless %}
+  <link rel="stylesheet" href="{{ '/assets/layout.css' | relative_url }}?v=20261213-coast-1">
 </head>
 <body{% if page.url == '/' %} class="home-page"{% endif %}>
   <a class="skip" href="#main">跳到正文</a>
@@ -85,7 +86,7 @@
   </div>
   {% if page.access_id %}{% include access-dialog.html %}{% else %}{% include private-access.html %}{% endif %}
   <script src="{{ '/assets/site.js' | relative_url }}?v=20261111-captions-1" defer></script>
-  <script src="{{ '/assets/layout.js' | relative_url }}?v=20261109-sidebar-1" defer></script>
+  <script src="{{ '/assets/layout.js' | relative_url }}?v=20261213-coast-1" defer></script>
   <script src="{{ '/assets/bird-flight.js' | relative_url }}?v=20261109-lilies-1" defer></script>
   {% unless page.private_gateway %}
   <script src="{{ '/assets/article-engagement.js' | relative_url }}?v=20261018-1" defer></script>
