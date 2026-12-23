@@ -5,8 +5,11 @@ created_at: '2026-12-24T00:11:58+08:00'
 tags: []
 published: true
 access_id: 3d9f27ddf56184506eaa61980adc2992
-updated_at: '2026-12-24T00:19:56+08:00'
+updated_at: '2026-12-24T00:20:46+08:00'
 first_published_at: '2026-12-24T00:19:57+08:00'
+article_category: c-de54f5a04ef3
+permalink: /posts/cold-week/
+comment_path: /posts/southern-week/
 ---
 我为了避寒选择去了南昌区域赛。
 
